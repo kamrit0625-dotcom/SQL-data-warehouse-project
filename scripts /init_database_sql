@@ -1,0 +1,41 @@
+/* =======================================================================
+CREATE DATABASE AND SCHEMAS
+==========================================================================
+Script purpose:
+      Thos script creates a new database named "Datawarehouse" after checking if it already exists.
+      If the database exsists, it is dropped and recreated.Additionaly, the script sets up three schemas
+      within the database:"bronze","silver","gold".
+
+Warning:
+      Runninf this script will drop the entire "Datawarehouse" database it it exists. 
+      All data in the database will be permanently deleted. Proceed with caution and ensure you have proper
+      backups before running this scripts.
+*/
+
+use master;
+go 
+
+-- drop and recreate the database datawarehouse 
+if exists (select 1 from sys.databases where name= 'datawarehouse')
+
+BEGIN
+	ALTER DATABASE datawarehouse set single_user with rollback immedate ;
+	drop database datawarehouse;
+end;
+go 
+
+-- create database datawarehouse 
+
+create database datawarehouse;
+go 
+
+use  datawarehouse ;
+go 
+
+-- create schemas 
+create schema bronze;
+go 
+create schema silver;
+go 
+create schema gold;
+go 
